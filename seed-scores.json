@@ -1,0 +1,380 @@
+[
+  {
+    "id": "seed-001",
+    "team": "Micha",
+    "started_at": "seed-001",
+    "animal_scores": {
+      "Cow": 0.36356321970621747,
+      "Fox": 0.35555734634399416,
+      "Flamingo": 0.19685658812522888,
+      "Giraffe": 0.3167036771774292,
+      "Koala": 0.5232647827693394,
+      "Lemur": 0.29531274122350354
+    },
+    "similarity_average": 0.337539027127899
+  },
+  {
+    "id": "seed-002",
+    "team": "Murat",
+    "started_at": "seed-002",
+    "animal_scores": {
+      "Cow": 0.28122673034667967,
+      "Fox": 0.3704580068588257,
+      "Flamingo": 0.3211978077888489,
+      "Giraffe": 0.29359200596809387,
+      "Koala": 0.258507353918893,
+      "Lemur": 0.25681450963020325
+    },
+    "similarity_average": 0.30011393683297294
+  },
+  {
+    "id": "seed-003",
+    "team": "Mingyao",
+    "started_at": "seed-003",
+    "animal_scores": {
+      "Cow": 0.17597076892852784,
+      "Fox": 0.34798684120178225,
+      "Flamingo": 0.17198912799358368,
+      "Giraffe": 0.31814491748809814,
+      "Koala": 0.25871569769723074,
+      "Lemur": 0.2223496437072754
+    },
+    "similarity_average": 0.26383724561759403
+  },
+  {
+    "id": "seed-004",
+    "team": "L\u00fc",
+    "started_at": "seed-004",
+    "animal_scores": {
+      "Cow": 0.26491057872772217,
+      "Fox": 0.31847712993621824,
+      "Flamingo": 0.12671267986297607,
+      "Giraffe": 0.08158144354820251,
+      "Koala": 0.15660824094499862,
+      "Lemur": 0.19630254805088043
+    },
+    "similarity_average": 0.17593640846865516
+  },
+  {
+    "id": "seed-005",
+    "team": "Merve",
+    "started_at": "seed-005",
+    "animal_scores": {
+      "Cow": 0.26097631454467773,
+      "Fox": 0.37775468826293945,
+      "Flamingo": 0.3704959452152252,
+      "Giraffe": 0.23636247217655182,
+      "Koala": 0.3011851651327951,
+      "Lemur": 0.29019255108303493
+    },
+    "similarity_average": 0.3151981643741093
+  },
+  {
+    "id": "seed-006",
+    "team": "Philipp",
+    "started_at": "seed-006",
+    "animal_scores": {
+      "Cow": 0.3498961925506592,
+      "Fox": 0.5474546432495118,
+      "Flamingo": 0.35538822412490845,
+      "Giraffe": 0.3585149049758911,
+      "Koala": 0.26872604233878,
+      "Lemur": 0.3365172778858858
+    },
+    "similarity_average": 0.3733202185149954
+  },
+  {
+    "id": "seed-007",
+    "team": "Rico",
+    "started_at": "seed-007",
+    "animal_scores": {
+      "Cow": 0.35845706462860105,
+      "Fox": 0.3841482798258464,
+      "Flamingo": 0.1495541532834371,
+      "Giraffe": 0.20298001170158386,
+      "Koala": 0.19443607330322266,
+      "Lemur": 0.14490598440170288
+    },
+    "similarity_average": 0.21520490050315857
+  },
+  {
+    "id": "seed-008",
+    "team": "Daniel",
+    "started_at": "seed-008",
+    "animal_scores": {
+      "Cow": 0.391675419277615,
+      "Fox": 0.48794097900390626,
+      "Flamingo": 0.21846328675746918,
+      "Giraffe": 0.3891013562679291,
+      "Koala": 0.31982578550066265,
+      "Lemur": 0.3035120964050293
+    },
+    "similarity_average": 0.3437687007869993
+  },
+  {
+    "id": "seed-009",
+    "team": "Ilker",
+    "started_at": "seed-009",
+    "animal_scores": {
+      "Cow": 0.4344918198055691,
+      "Fox": 0.5503499507904053,
+      "Flamingo": 0.2676723003387451,
+      "Giraffe": 0.2036362648010254,
+      "Koala": 0.3745335170200893,
+      "Lemur": 0.3181683123111725
+    },
+    "similarity_average": 0.3428720690522875
+  },
+  {
+    "id": "seed-010",
+    "team": "Bati",
+    "started_at": "seed-010",
+    "animal_scores": {
+      "Cow": 0.25642818874782985,
+      "Fox": 0.3720455567042033,
+      "Flamingo": 0.16119279464085898,
+      "Giraffe": 0.1213115096092224,
+      "Koala": 0.2884458133152553,
+      "Lemur": 0.2832844787173801
+    },
+    "similarity_average": 0.24525603059738402
+  },
+  {
+    "id": "seed-011",
+    "team": "Kira",
+    "started_at": "seed-011",
+    "animal_scores": {
+      "Cow": 0.3960036171807183,
+      "Fox": 0.6245159149169922,
+      "Flamingo": 0.10276192426681519,
+      "Giraffe": 0.15076890587806702,
+      "Koala": 0.5281649317060199,
+      "Lemur": 0.37160368526683135
+    },
+    "similarity_average": 0.3555630724069451
+  },
+  {
+    "id": "seed-012",
+    "team": "Alp",
+    "started_at": "seed-012",
+    "animal_scores": {
+      "Cow": 0.3405340512593587,
+      "Fox": 0.5416625499725342,
+      "Flamingo": 0.2088264524936676,
+      "Giraffe": 0.24939996004104614,
+      "Koala": 0.26597894941057476,
+      "Lemur": 0.2603989919026693
+    },
+    "similarity_average": 0.30525338076409836
+  },
+  {
+    "id": "seed-013",
+    "team": "Al",
+    "started_at": "seed-013",
+    "animal_scores": {
+      "Cow": 0.3940042919582791,
+      "Fox": 0.5294150352478028,
+      "Flamingo": 0.432750403881073,
+      "Giraffe": 0.08014019898005895,
+      "Koala": 0.4060963903154646,
+      "Lemur": 0.19104561805725098
+    },
+    "similarity_average": 0.3278895292963301
+  },
+  {
+    "id": "seed-014",
+    "team": "Psychotics",
+    "started_at": "seed-014",
+    "animal_scores": {
+      "Cow": 0.3362803988986545,
+      "Fox": 0.35907936096191406,
+      "Flamingo": 0.10873653491338094,
+      "Giraffe": 0.2618163824081421,
+      "Koala": 0.2640244449887957,
+      "Lemur": 0.39147668726303997
+    },
+    "similarity_average": 0.27702668210705456
+  },
+  {
+    "id": "seed-015",
+    "team": "godless alcoholics",
+    "started_at": "seed-015",
+    "animal_scores": {
+      "Cow": 0.23249621824784714,
+      "Fox": 0.08091359668307835,
+      "Flamingo": 0.03687609235445658,
+      "Giraffe": 0.1956079125404358,
+      "Koala": 0.39915319851466585,
+      "Lemur": 0.2884368896484375
+    },
+    "similarity_average": 0.20019753794821482
+  },
+  {
+    "id": "seed-016",
+    "team": "pizza?",
+    "started_at": "seed-016",
+    "animal_scores": {
+      "Cow": 0.353189574347602,
+      "Fox": 0.20325474739074706,
+      "Flamingo": 0.20709961652755737,
+      "Giraffe": 0.2689162790775299,
+      "Koala": 0.31001012665884836,
+      "Lemur": 0.3245106584885541
+    },
+    "similarity_average": 0.26275828562864734
+  },
+  {
+    "id": "seed-017",
+    "team": "Team Pizza",
+    "started_at": "seed-017",
+    "animal_scores": {
+      "Cow": 0.3653028228066184,
+      "Fox": 0.2408275008201599,
+      "Flamingo": 0.25311438242594403,
+      "Giraffe": 0.3778782784938812,
+      "Koala": 0.4233268329075405,
+      "Lemur": 0.32778509925393495
+    },
+    "similarity_average": 0.32458641878029215
+  },
+  {
+    "id": "seed-018",
+    "team": "...",
+    "started_at": "seed-018",
+    "animal_scores": {
+      "Cow": 0.40538795789082843,
+      "Fox": 0.39525468008858816,
+      "Flamingo": 0.404859721660614,
+      "Giraffe": 0.27231794595718384,
+      "Koala": 0.2394535882132394,
+      "Lemur": 0.273671418428421
+    },
+    "similarity_average": 0.3171114708696093
+  },
+  {
+    "id": "seed-019",
+    "team": "Baboya",
+    "started_at": "seed-019",
+    "animal_scores": {
+      "Cow": 0.3148585955301921,
+      "Fox": 0.5385541121164957,
+      "Flamingo": 0.22050323088963827,
+      "Giraffe": 0.24145981669425964,
+      "Koala": 0.22229186126164027,
+      "Lemur": 0.269745434031767
+    },
+    "similarity_average": 0.2985108909987602
+  },
+  {
+    "id": "seed-020",
+    "team": "Twinkle Stars",
+    "started_at": "seed-020",
+    "animal_scores": {
+      "Cow": 0.3559849977493286,
+      "Fox": 0.24807567596435548,
+      "Flamingo": 0.19746406376361847,
+      "Giraffe": 0.32010161876678467,
+      "Koala": 0.364325863974435,
+      "Lemur": 0.28024838952457204
+    },
+    "similarity_average": 0.2820431223987531
+  },
+  {
+    "id": "seed-021",
+    "team": "I hate morning people!",
+    "started_at": "seed-021",
+    "animal_scores": {
+      "Cow": 0.4330664740668403,
+      "Fox": 0.25722012519836424,
+      "Flamingo": 0.15933803717295328,
+      "Giraffe": 0.27866621017456056,
+      "Koala": 0.20755222865513392,
+      "Lemur": 0.1709128688363468
+    },
+    "similarity_average": 0.21473789400747173
+  },
+  {
+    "id": "seed-022",
+    "team": "Dushman",
+    "started_at": "seed-022",
+    "animal_scores": {
+      "Cow": 0.45282740592956544,
+      "Fox": 0.43260447184244794,
+      "Flamingo": 0.43416500091552734,
+      "Giraffe": 0.1313664118448893,
+      "Koala": 0.29366230964660645,
+      "Lemur": 0.2881033280316521
+    },
+    "similarity_average": 0.31598030445622466
+  },
+  {
+    "id": "seed-023",
+    "team": "One Hour Later",
+    "started_at": "seed-023",
+    "animal_scores": {
+      "Cow": 0.31200763914320206,
+      "Fox": 0.5409134864807129,
+      "Flamingo": 0.34218883514404297,
+      "Giraffe": 0.38535141944885254,
+      "Koala": 0.33759427070617676,
+      "Lemur": 0.27798837773940144
+    },
+    "similarity_average": 0.37680727790383733
+  },
+  {
+    "id": "seed-024",
+    "team": "Oexterous",
+    "started_at": "seed-024",
+    "animal_scores": {
+      "Cow": 0.38203038109673393,
+      "Fox": 0.322500433240618,
+      "Flamingo": 0.47311583161354065,
+      "Giraffe": 0.3621855080127716,
+      "Koala": 0.39253997802734375,
+      "Lemur": 0.2622169256210327
+    },
+    "similarity_average": 0.36251173530306136
+  },
+  {
+    "id": "seed-025",
+    "team": "Individuals",
+    "started_at": "seed-025",
+    "animal_scores": {
+      "Cow": 0.3941009044647217,
+      "Fox": 0.4486707210540771,
+      "Flamingo": 0.3291795253753662,
+      "Giraffe": 0.46109041571617126,
+      "Koala": 0.6045656204223633,
+      "Lemur": 0.35400089621543884
+    },
+    "similarity_average": 0.4395014357566834
+  },
+  {
+    "id": "seed-026",
+    "team": "Cesar Salads",
+    "started_at": "seed-026",
+    "animal_scores": {
+      "Cow": 0.35435883204142254,
+      "Fox": 0.49794230461120603,
+      "Flamingo": 0.4624098539352417,
+      "Giraffe": 0.2884588837623596,
+      "Koala": 0.4461606911250523,
+      "Lemur": 0.20157202552346623
+    },
+    "similarity_average": 0.37930875179146517
+  },
+  {
+    "id": "seed-027",
+    "team": "Professional Swingers",
+    "started_at": "seed-027",
+    "animal_scores": {
+      "Cow": 0.34812130928039553,
+      "Fox": 0.28716619809468585,
+      "Flamingo": 0.20852994918823242,
+      "Giraffe": 0.3075096607208252,
+      "Koala": 0.2823949711663382,
+      "Lemur": 0.3097967836591933
+    },
+    "similarity_average": 0.279079512565855
+  }
+]

@@ -1,0 +1,13 @@
+/party-results/
+/party-results-2/
+/player-data/
+*.wav
+__pycache__/
+/.yamnet-cache/
+/.conda*/
+/.audio-check-deps/
+/.yamnet-check-deps/
+/.game-check-deps/
+/.release-build/
+/release/
+/.venv/

@@ -1,0 +1,17 @@
+name: animal-sounds
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - scipy==1.13.1
+      - imageio-ffmpeg==0.6.0
+      - sounddevice==0.5.2
+      - pygame-ce==2.5.6
+      - tensorflow==2.16.2
+      - tf-keras==2.16.0
+      - tensorflow-hub==0.16.1
+      # TensorFlow Hub 0.16.1 still imports pkg_resources.
+      - setuptools==80.10.2
