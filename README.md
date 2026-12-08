@@ -37,7 +37,7 @@ git init -b main
 git add .
 git diff --cached --name-only
 git commit -m "Initial Windows source release"
-git remote add origin https://github.com/YOUR-NAME/animal-sounds.git
+git remote add origin https://github.com/michaengeser/animal-sounds.git
 git push -u origin main
 ```
 
