@@ -95,9 +95,9 @@ class AnimalSounds2(PartyGame):
     video_rect = (32, 63, 896, 504)
     video_label_y = 584
 
-    def __init__(self, screen, model, references, durations, *, role):
+    def __init__(self, screen, model, references, durations, *, role, **lineup):
         self.role = role
-        super().__init__(screen, model, references, durations)
+        super().__init__(screen, model, references, durations, **lineup)
 
     def create_run(self, team):
         self.benchmark = [run for run in completed_runs(RESULTS) if run["role"] == "reference"]

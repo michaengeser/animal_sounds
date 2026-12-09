@@ -164,34 +164,40 @@ def score_attempt(model, references, target, samples, length):
     return [(animal, *scores[animal]) for animal in ranking], rank, max(0, 3 - rank)
 
 
-def reference_embeddings(model):
-    sources = {animal: workspace_file(animal + ".mp4") for animal in REFERENCE_ANIMALS}
+def reference_embeddings(model, sources=None):
+    if sources is None:
+        sources = {animal: workspace_file(animal + ".mp4") for animal in REFERENCE_ANIMALS}
+    animals = tuple(sources)
     fingerprints = {animal: [info.st_size, info.st_mtime_ns]
                     for animal, path in sources.items() for info in [path.stat()]}
-    key = json.dumps([2, MODEL_URL, fingerprints], sort_keys=True)
+    key = json.dumps([3, MODEL_URL, animals, fingerprints], sort_keys=True)
     cache = ROOT / ".yamnet-cache" / "reference-embeddings.npz"
     if not cache.resolve().is_relative_to(ROOT):
         raise ValueError("Reference cache must stay inside the workspace.")
     try:
         with np.load(cache, allow_pickle=False) as saved:
             if saved["key"].item() == key:
-                return ({animal: saved[animal] for animal in REFERENCE_ANIMALS},
-                        dict(zip(REFERENCE_ANIMALS, saved["durations"])), True)
+                return ({animal: saved[f"embedding_{index}"] for index, animal in enumerate(animals)},
+                        dict(zip(animals, saved["durations"])), True)
     except (OSError, ValueError, KeyError):
         pass
 
     embeddings = {}
     durations = {}
     for animal, path in sources.items():
-        samples, duration = decode_audio(path)
-        if not duration:
-            raise ValueError(f"Could not determine playback duration for {path.name}.")
-        durations[animal] = duration
-        embeddings[animal] = window_embeddings(model, prepare_audio(samples, round(duration * MODEL_RATE)))
+        try:
+            samples, duration = decode_audio(path)
+            if not duration:
+                raise ValueError("Could not determine playback duration.")
+            embeddings[animal] = window_embeddings(model, prepare_audio(samples, round(duration * MODEL_RATE)))
+            durations[animal] = duration
+        except (OSError, RuntimeError, ValueError) as error:
+            raise ValueError(f"Reference clip {path.name}: {error}") from error
     with NamedTemporaryFile(dir=cache.parent, suffix=".npz", delete=False) as temporary:
         temporary_path = Path(temporary.name)
     try:
-        np.savez_compressed(temporary_path, key=key, durations=list(durations.values()), **embeddings)
+        arrays = {f"embedding_{index}": embeddings[animal] for index, animal in enumerate(animals)}
+        np.savez_compressed(temporary_path, key=key, durations=list(durations.values()), **arrays)
         temporary_path.replace(cache)
     finally:
         temporary_path.unlink(missing_ok=True)

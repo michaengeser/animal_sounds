@@ -1,6 +1,6 @@
 # Animal Sounds for Windows
 
-Imitate animal calls and score how they sound. Both games start with Cow practice and then play Fox, Flamingo, Giraffe, Koala, and Lemur. Use Space to advance and Esc to exit.
+Imitate animal calls and score how they sound. By default, both games start with Cow practice and then play Fox, Flamingo, Giraffe, Koala, and Lemur. Use Space to advance and Esc to exit.
 
 - **Animal Match** compares each imitation with the animal clips. The correct animal earns two points when ranked first and one when ranked second.
 - **Player Rivals** compares your score for the correct animal with previous players. Each round and the final average show your position with up to five players above and five below. The last screen shows the overall top ten.
@@ -12,6 +12,32 @@ Imitate animal calls and score how they sound. Both games start with Cow practic
 3. Allow microphone access if Windows prompts. If capture is blocked, check **Settings → Privacy & security → Microphone → Let desktop apps access your microphone**. Check your default output device if you cannot hear replays.
 
 The published seed leaderboard contains team names and scores. Later scores are stored under `player-data` in the extracted folder. Keep using that folder for a shared event leaderboard. Separate installations each have their own results. The portable game replays microphone audio in memory and saves scores only.
+
+## Run from the GitHub source on Windows
+
+Open a Miniconda Prompt in the checkout and install the environment once. You can then double-click the same launchers in the checkout or start either mode from the prompt.
+
+```powershell
+conda env create -f environment.yaml
+conda run --no-capture-output -n animal-sounds python public_game.py animals
+conda run --no-capture-output -n animal-sounds python public_game.py rivals
+```
+
+`Check setup.cmd` checks the model, reference audio, and all selected round videos. For a quick file and lineup check without loading YAMNet, run `conda run -n animal-sounds python public_game.py validate`.
+
+## Choose the animals
+
+Edit `animals.json` next to the launchers. Use each clip's filename without the `.mp4` extension. The order in `rounds` is the order in which the scored rounds play.
+
+```json
+{
+  "practice": "Cow",
+  "rounds": ["Fox", "Penguin", "Lemur"],
+  "comparisons": ["Fox", "Penguin", "Lemur", "Flamingo"]
+}
+```
+
+To add an animal, copy its MP4 with sound into the game folder, add its name to `rounds` or `comparisons`, and restart. Omit `comparisons` to use every MP4 in the folder as a candidate. The selected rounds are included automatically. Player Rivals ranks scores from the same scored lineup, so a custom lineup starts with its own rankings.
 
 ## Build from source on Windows
 
@@ -37,7 +63,7 @@ git init -b main
 git add .
 git diff --cached --name-only
 git commit -m "Initial Windows source release"
-git remote add origin https://github.com/michaengeser/animal-sounds.git
+git remote add origin https://github.com/YOUR-NAME/animal-sounds.git
 git push -u origin main
 ```
 

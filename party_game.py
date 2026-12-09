@@ -30,13 +30,13 @@ ACCENT = (196, 231, 153)
 MUTED = (167, 182, 175)
 
 
-def load_video(animal):
+def load_video(animal, *, path=None):
     """Decode just the picture, with a fixed frame rate for timed playback."""
     width, height = VIDEO_SIZE
     filters = (f"fps={VIDEO_FPS}:start_time=0,scale={width}:{height}:"
                f"force_original_aspect_ratio=decrease,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2")
     result = subprocess.run(
-        [get_ffmpeg_exe(), "-nostdin", "-v", "error", "-i", str(workspace_file(animal + ".mp4")),
+        [get_ffmpeg_exe(), "-nostdin", "-v", "error", "-i", str(path or workspace_file(animal + ".mp4")),
          "-map", "0:v:0", "-an", "-vf", filters, "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"],
         capture_output=True,
     )
@@ -63,20 +63,25 @@ class PartyGame:
     video_rect = (80, 79, 800, 450)
     video_label_y = 560
 
-    def __init__(self, screen, model, references, durations):
+    def __init__(self, screen, model, references, durations, *, practice_animal=PRACTICE_ANIMAL,
+                 round_order=ROUND_ORDER, clip_paths=None):
         self.screen = screen
         self.model = model
         self.references = references
         self.durations = durations
+        self.practice_animal = practice_animal
+        self.round_order = tuple(round_order)
+        self.clip_paths = clip_paths
         self.fonts = {size: pygame.font.Font(None, size) for size in (27, 34, 48, 96, 142)}
         self.started = 0.0
         self.input_stream = None
         self.team_entry()
-        self.preload_media(PRACTICE_ANIMAL)
+        self.preload_media(self.practice_animal)
 
     def preload_media(self, animal):
-        video = load_video(animal)
-        original, _ = decode_audio(workspace_file(animal + ".mp4"))
+        path = self.clip_paths[animal] if self.clip_paths is not None else workspace_file(animal + ".mp4")
+        video = load_video(animal, path=path)
+        original, _ = decode_audio(path)
         self.next_media = video, original
 
     def team_entry(self):
@@ -116,11 +121,11 @@ class PartyGame:
         self.points = None if self.is_practice else points
         self.total += self.points or 0
         self.team_run.finish_take(self.results, self.rank, self.points,
-                                  complete=self.round_index == len(ROUND_ORDER))
+                                  complete=self.round_index == len(self.round_order))
 
     @property
     def animal(self):
-        return PRACTICE_ANIMAL if self.is_practice else ROUND_ORDER[self.round_index - 1]
+        return self.practice_animal if self.is_practice else self.round_order[self.round_index - 1]
 
     @property
     def is_practice(self):
@@ -150,7 +155,7 @@ class PartyGame:
                 self.state = "countdown"
         elif self.state == "result":
             self.video = b""
-            if self.round_index == len(ROUND_ORDER):
+            if self.round_index == len(self.round_order):
                 self.show_final()
             else:
                 self.round_index += 1
@@ -242,13 +247,14 @@ class PartyGame:
         elif self.state == "scoring":
             try:
                 self.score_round()
+                self.result_page = 0
             except ValueError as error:
                 self.team_run.finish_take([], None, None, error=str(error))
                 self.retry(str(error))
                 self.prepare_recording()
             else:
                 self.video = b""
-                next_animal = PRACTICE_ANIMAL if self.round_index == len(ROUND_ORDER) else ROUND_ORDER[self.round_index]
+                next_animal = self.practice_animal if self.round_index == len(self.round_order) else self.round_order[self.round_index]
                 self.preload_media(next_animal)
                 self.state = "result"
             finally:
@@ -303,7 +309,7 @@ class PartyGame:
             self.text("Esc to exit", 27, 544, MUTED)
             return
         if self.state == "final":
-            maximum = 2 * len(ROUND_ORDER)
+            maximum = 2 * len(self.round_order)
             self.text(f"{self.team_name} · {self.total} / {maximum}", 48, 65, ACCENT)
             self.text(final_comment(self.total), 34, 112)
             self.text("Top 10 teams", 34, 171)
@@ -316,7 +322,7 @@ class PartyGame:
             self.text("Space for a new team  ·  Esc to exit", 27, 555, MUTED)
             return
 
-        heading = "Practice round" if self.is_practice else f"Round {self.round_index} of {len(ROUND_ORDER)}"
+        heading = "Practice round" if self.is_practice else f"Round {self.round_index} of {len(self.round_order)}"
         self.text(heading, 27, 55, MUTED)
         if self.state == "title":
             self.text(self.animal, 142, 270)
@@ -357,19 +363,23 @@ class PartyGame:
             )
             self.text(f"{self.animal} · {summary}", 48, 112)
             self.text(f"Target rank {self.rank} of {len(self.results)}", 27, 154, MUTED)
-            rows = math.ceil(len(self.results) / 2)
+            start = self.result_page * 14
+            visible = self.results[start:start + 14]
+            rows = math.ceil(len(visible) / 2)
             for left in (100, 520):
                 self.text("Animal", 27, 192, MUTED, left, "midleft")
                 self.text("Cosine similarity", 27, 192, MUTED, left + 340, "midright")
-            for index, (animal, similarity, _) in enumerate(self.results):
+            for index, (animal, similarity, _) in enumerate(visible):
                 column, row = divmod(index, rows)
                 left = 100 + 420 * column
                 y = 231 + 38 * row
                 color = ACCENT if animal == self.animal else FOREGROUND
                 self.text(animal, 34, y, color, left, "midleft")
                 self.text(f"{similarity:.4f}", 34, y, color, left + 340, "midright")
-            label = "final score" if self.round_index == len(ROUND_ORDER) else "next round"
+            label = "final score" if self.round_index == len(self.round_order) else "next round"
             self.text(f"Press Space for the {label}", 34, 522, ACCENT)
+            if len(self.results) > 14:
+                self.text(f"←  Page {self.result_page + 1} of {math.ceil(len(self.results) / 14)}  →", 27, 562, MUTED)
 
     def run(self, display):
         clock = pygame.time.Clock()
@@ -406,13 +416,15 @@ class PartyGame:
 
 
     def on_key(self, key):
-        pass
+        if self.state == "result" and key in (pygame.K_LEFT, pygame.K_RIGHT):
+            last = (len(self.results) - 1) // 14
+            self.result_page = max(0, min(last, self.result_page + (1 if key == pygame.K_RIGHT else -1)))
 
 
-def main(game_class=PartyGame, **game_options):
+def main(game_class=PartyGame, *, sources=None, **game_options):
     print("Loading YAMNet and preparing the practice and scored rounds…", flush=True)
     model = load_model()
-    references, durations, _ = reference_embeddings(model)
+    references, durations, _ = reference_embeddings(model, sources)
     pygame.display.init()
     pygame.font.init()
     try:

@@ -101,9 +101,9 @@ def completed_runs(folder=None):
             print(f"Skipping unreadable leaderboard entry {path.parent.name}: {error}", flush=True)
 
 
-def top_teams(limit=10, *, folder=None):
+def top_teams(limit=10, *, folder=None, include=None):
     entries = [(data["id"], data["team"], int(data["score"]), data["completed_at"])
-               for data in completed_runs(folder)]
+               for data in completed_runs(folder) if include is None or include(data)]
     entries.sort(key=lambda row: (-row[2], row[3], row[0]))
     best_by_name = {}
     for row in entries:
