@@ -5,30 +5,62 @@ Imitate animal calls and score how they sound. By default, both games start with
 - **Animal Match** compares each imitation with the animal clips. The correct animal earns two points when ranked first and one when ranked second.
 - **Player Rivals** compares your score for the correct animal with previous players. Each round and the final average show your position with up to five players above and five below. The last screen shows the overall top ten.
 
-## Run the portable download
+## Install on Windows x64
 
-1. Extract the entire ZIP to a writable folder.
-2. Double-click `Play Animal Match.cmd` or `Play Player Rivals.cmd`. The portable build includes Python and its dependencies. The first launch needs internet access to download the public YAMNet model.
-3. Allow microphone access if Windows prompts. If capture is blocked, check **Settings → Privacy & security → Microphone → Let desktop apps access your microphone**. Check your default output device if you cannot hear replays.
+Choose the portable build if you have the Windows release ZIP. Use the source installation if you downloaded the repository or want to run the latest code.
 
-The published seed leaderboard contains team names and scores. Later scores are stored under `player-data` in the extracted folder. Keep using that folder for a shared event leaderboard. Separate installations each have their own results. The portable game replays microphone audio in memory and saves scores only.
+### Option A — Portable build
 
-## Run from the GitHub source on Windows
+1. If a portable build is attached on the [Releases page](https://github.com/michaengeser/animal_sounds/releases), download `Animal-Sounds-Windows-x64.zip` from its **Assets** section.
+2. Right-click the ZIP, select **Extract All**, and choose a writable folder. Open the extracted `Animal Sounds` folder. Keep the executable, `_internal`, launchers, and MP4s together.
+3. Double-click `Check setup.cmd` to download and check YAMNet and verify the clips. Then double-click `Play Animal Match.cmd` or `Play Player Rivals.cmd`.
 
-Open a Miniconda Prompt in the checkout and install the environment once. You can then double-click the same launchers in the checkout or start either mode from the prompt.
+The portable ZIP includes Python and its dependencies. The first model download requires internet access. If the Releases page has no portable ZIP, follow Option B or build it from source.
 
-```powershell
+### Option B — Source checkout
+
+1. Install [Miniconda for Windows x86-64](https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe).
+2. On the [repository page](https://github.com/michaengeser/animal_sounds), choose **Code → Download ZIP** and extract it, or clone the repository. Open **Miniconda Prompt** from the Start menu and change to the extracted or cloned folder containing `environment.yaml`:
+
+```cmd
+cd /d "C:\path\to\animal_sounds"
+dir environment.yaml
+```
+
+3. Create the environment once. If `conda env list` already shows `animal-sounds`, use the update command instead.
+
+```cmd
 conda env create -f environment.yaml
+```
+
+```cmd
+conda env update -n animal-sounds -f environment.yaml
+```
+
+4. In the same prompt, run `Check setup.cmd`, then launch either game. These commands also work from any terminal where Conda is available, without activating the environment.
+
+```cmd
 conda run --no-capture-output -n animal-sounds python public_game.py animals
 conda run --no-capture-output -n animal-sounds python public_game.py rivals
 ```
 
-`Check setup.cmd` checks the model, reference audio, and all selected round videos. For a quick file and lineup check without loading YAMNet, run `conda run -n animal-sounds python public_game.py validate`.
+You can also double-click the launchers if Windows can find Conda. If the launcher says Conda is missing from PATH, use Miniconda Prompt. For a quick configuration check that skips loading YAMNet, run `conda run -n animal-sounds python public_game.py validate`.
+
+### Audio and scores
+
+If capture is blocked, check **Settings → Privacy & security → Microphone → Let desktop apps access your microphone**. If replays are silent, check the selected output device in Windows Sound settings.
+
+The seed leaderboard contains team names and scores. New scores are stored under `player-data` in the game folder, so keep using the same folder for a shared event leaderboard. The game replays microphone audio in memory and saves scores only.
 
 ## Choose the animals
 
-Edit `animals.json` next to the launchers. Use each clip's filename without the `.mp4` extension. The order in `rounds` is the order in which the scored rounds play.
+Close the game and open `animals.json` next to the launchers in a text editor. Use clip filenames without the `.mp4` extension.
 
+- `practice` is one warm-up animal. Its score is excluded from the final results.
+- `rounds` lists the scored animals in play order. Include at least one, list each only once, and use a different animal for practice.
+- `comparisons` is optional. It selects extra candidates for Animal Match. Practice and scored clips are included automatically. If you omit this field, every MP4 in the game folder is available for comparison.
+
+For example, this plays Cow for practice, then Fox, Penguin, and Lemur. Flamingo appears only as a comparison candidate.
 ```json
 {
   "practice": "Cow",
@@ -37,7 +69,13 @@ Edit `animals.json` next to the launchers. Use each clip's filename without the 
 }
 ```
 
-To add an animal, copy its MP4 with sound into the game folder, add its name to `rounds` or `comparisons`, and restart. Omit `comparisons` to use every MP4 in the folder as a candidate. The selected rounds are included automatically. Player Rivals ranks scores from the same scored lineup, so a custom lineup starts with its own rankings.
+To add a new animal:
+
+1. Copy an MP4 that has both video and the animal's original call into the same folder as `animals.json`. For example, copy in `Eagle.mp4`.
+2. Add `"Eagle"` to `rounds` to play it, set it as `practice` for a warm-up, or add it to `comparisons` as a comparison-only animal. If you omitted `comparisons`, copying the MP4 in is enough to make it a comparison candidate.
+3. Save `animals.json`, run `Check setup.cmd`, and relaunch the game. New or changed clips require fresh reference embeddings on the next launch.
+
+Player Rivals uses scores from the same scored lineup and order. The included leaderboard uses the default lineup.
 
 ## Build from source on Windows
 
